@@ -22,7 +22,7 @@ Single script `bot.py`, one run = one pass: (1) poll `getUpdates` and handle `/s
 - A reminder fires only within `GRACE_MIN` (15 min) after its target time; the `sent` keys prevent repeats.
 
 ## Triggers (important)
-`.github/workflows/remind.yml` runs on: `schedule` (`*/5`, but GitHub's own cron has proven unreliable in this repo — it did not fire on its own), `push` to `data/schedule.json`, and `workflow_dispatch`. The reliable trigger is an external job on cron-job.org (every 5 min, POST to the GitHub `.../actions/workflows/remind.yml/dispatches` API with `{"ref":"main"}` and a fine-grained token stored only in cron-job.org). If reminders stop, check that job and the Actions tab first. Raising the interval beyond 5 min requires raising `GRACE_MIN` (interval + margin).
+`.github/workflows/remind.yml` runs on: `push` to `data/schedule.json`, and `workflow_dispatch`. GitHub's `schedule` trigger is disabled (removed at the owner's request, 2026-12-30). The only periodic trigger is an external job on cron-job.org (every 5 min, POST to the GitHub `.../actions/workflows/remind.yml/dispatches` API with `{"ref":"main"}` and a fine-grained token stored only in cron-job.org). If reminders stop, check that job and the Actions tab first. Raising the interval beyond 5 min requires raising `GRACE_MIN` (interval + margin).
 
 ## Gotchas
 - `getUpdates` does not work if a webhook is set on the bot (`deleteWebhook` first).

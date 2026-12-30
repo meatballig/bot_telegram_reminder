@@ -1,8 +1,6 @@
 name: remind
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"   # GitHub запускает cron неточно (задержки до часа), см. GRACE_MIN в bot.py
   push:
     paths:
       - data/schedule.json   # запуск сразу после правки расписания
